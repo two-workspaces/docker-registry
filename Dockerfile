@@ -1,6 +1,6 @@
 # Private Docker registry (CNCF Distribution) for Railway: the official image, password
 # login from service variables, and an entrypoint that maps it onto Railway's port and volume.
-FROM registry:3.1.2
+FROM registry:3.1.3
 # htpasswd makes the bcrypt password file the registry's htpasswd auth reads;
 # python3 runs drop-file-cache.
 RUN apk add --no-cache apache2-utils python3

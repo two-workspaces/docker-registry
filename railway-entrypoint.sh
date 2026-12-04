@@ -33,7 +33,7 @@ export REGISTRY_AUTH_HTPASSWD_PATH=/etc/distribution/auth/htpasswd
 # collection. That is only safe while nothing is pushing, so run it here, before
 # the registry starts. --delete-untagged removes images no tag points to, then the
 # layers no image uses. Multi-arch images keep their per-platform manifests
-# (checked on 3.1.2).
+# (checked on 3.1.2 and 3.1.3).
 if [ "${GC_ON_START:-true}" = "true" ] && [ -d "$DATA/docker" ]; then
   echo "Garbage collection: removing untagged images and unused layers"
   registry garbage-collect --delete-untagged "$CONFIG" 2>&1 | grep -vE 'marking (manifest|blob)' | tail -5 || echo "garbage collection failed; starting anyway"
