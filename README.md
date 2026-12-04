@@ -47,7 +47,7 @@ The password is the service's `REGISTRY_PASSWORD` variable. To deploy an image f
 - **Deleting images:** delete the tag, for example `crane delete <domain>/my-app:1.0` (or a digest, `my-app@sha256:…`). On the next start of the service (redeploy or restart), images that no tag points to and their layers are removed, and the space comes back. Turn this off with `GC_ON_START=false` if you keep images by digest only. Multi-arch images keep all their platforms.
 - **Storage:** images take volume space, and Railway volumes have a plan size: 0.5 GB on Free and Trial, 5 GB on Hobby and 50 GB on Pro. Hobby and Pro can grow it in the volume's settings, Pro up to 1 TB. One small image fits in 0.5 GB; a real registry wants Hobby or above.
 - **Memory:** about 20 MB idle and under 40 MB while pushing; it runs on the Free plan's 0.5 GB. Railway counts the kernel's file cache as memory, and a push showed as 480 MB of it, so the template drops the image store's cache every 15 minutes.
-- **Image:** `ghcr.io/two-workspaces/docker-registry`, built from this repository's Dockerfile on `registry:3.1.2`, with `apache2-utils` added for the password file and `python3` for the cache trimmer.
+- **Image:** `ghcr.io/two-workspaces/docker-registry`, built from this repository's Dockerfile on `registry:3.1.3`, with `apache2-utils` added for the password file and `python3` for the cache trimmer.
 
 ## Why Deploy Docker Registry on Railway?
 
